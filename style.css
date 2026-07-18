@@ -1,0 +1,312 @@
+:root {
+  --ink: #17212b;
+  --muted: #71808d;
+  --paper: rgba(255, 255, 255, 0.8);
+  --surface: #f7fafc;
+  --line: rgba(29, 53, 69, 0.1);
+  --key: #ffffff;
+  --key-hover: #edf3f6;
+  --accent: #ef6d4e;
+  --accent-dark: #d75539;
+  --operator: #dceef0;
+  --shadow: 0 24px 70px rgba(42, 67, 83, 0.14);
+}
+
+body.dark {
+  --ink: #edf5f7;
+  --muted: #97aab4;
+  --paper: rgba(24, 38, 47, 0.88);
+  --surface: #101c24;
+  --line: rgba(216, 240, 244, 0.12);
+  --key: #20313b;
+  --key-hover: #2a414d;
+  --operator: #274a52;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: Manrope, sans-serif;
+  background:
+    radial-gradient(circle at 8% 10%, #bde8e1 0, transparent 29rem),
+    radial-gradient(circle at 92% 84%, #ffd4bd 0, transparent 27rem),
+    var(--surface);
+  transition:
+    background 240ms ease,
+    color 240ms ease;
+}
+
+body.dark {
+  background:
+    radial-gradient(circle at 8% 10%, #1c5556 0, transparent 30rem),
+    radial-gradient(circle at 92% 84%, #643c35 0, transparent 27rem),
+    var(--surface);
+}
+
+.app-shell {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(32px, 8vw, 88px) 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+.calculator,
+.history-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+.calculator {
+  padding: clamp(20px, 4vw, 34px);
+}
+.calculator-header,
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.eyebrow {
+  margin: 0 0 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+h1 {
+  font-size: 29px;
+}
+h2 {
+  font-size: 22px;
+}
+.theme-toggle,
+.clear-history {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--key);
+  box-shadow: 0 4px 14px rgba(27, 48, 61, 0.09);
+  font-size: 23px;
+}
+.theme-toggle:hover,
+.clear-history:hover {
+  transform: translateY(-2px);
+}
+.display {
+  min-height: 154px;
+  margin: 28px 0 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--ink);
+  background: linear-gradient(
+    135deg,
+    rgba(114, 205, 194, 0.24),
+    rgba(255, 215, 184, 0.34)
+  );
+  border: 1px solid rgba(58, 115, 111, 0.12);
+}
+.previous-expression {
+  width: 100%;
+  min-height: 20px;
+  margin: 0 0 9px;
+  overflow-wrap: anywhere;
+  text-align: right;
+  color: var(--muted);
+  font:
+    500 14px "DM Mono",
+    monospace;
+}
+.current-value {
+  max-width: 100%;
+  overflow-x: auto;
+  font:
+    500 clamp(35px, 7vw, 54px)/1 "DM Mono",
+    monospace;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.key {
+  min-height: 62px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--key);
+  cursor: pointer;
+  font:
+    700 18px Manrope,
+    sans-serif;
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    box-shadow 120ms ease;
+}
+.key:hover {
+  background: var(--key-hover);
+  box-shadow: 0 6px 14px rgba(30, 54, 67, 0.08);
+  transform: translateY(-2px);
+}
+.key:active {
+  transform: scale(0.94);
+  box-shadow: none;
+}
+/* Give each number button a distinct, tactile response when hovered or tapped. */
+.key:not(.utility):not(.operator):not(.equals):hover {
+  color: #0c5556;
+  background: #dff4f1;
+  border-color: #74c9c2;
+  box-shadow: 0 9px 18px rgba(52, 139, 132, 0.22);
+}
+.key:not(.utility):not(.operator):not(.equals):active {
+  color: #fff;
+  background: #258b87;
+  border-color: #258b87;
+}
+.utility {
+  color: var(--accent-dark);
+  font-size: 14px;
+}
+.operator {
+  color: #1f5d63;
+  background: var(--operator);
+  font-size: 23px;
+}
+.equals {
+  color: white;
+  background: var(--accent);
+  border-color: transparent;
+  font-size: 26px;
+}
+.equals:hover {
+  background: var(--accent-dark);
+}
+.zero {
+  grid-column: span 2;
+}
+.history-panel {
+  min-height: 406px;
+  padding: 28px;
+}
+.clear-history {
+  padding: 8px 11px;
+  border-radius: 9px;
+  color: var(--accent-dark);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+}
+.clear-history:disabled {
+  cursor: default;
+  opacity: 0.4;
+  transform: none;
+}
+.history-list {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.history-entry {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.history-expression {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font:
+    13px "DM Mono",
+    monospace;
+}
+.history-result {
+  display: block;
+  margin-top: 4px;
+  font:
+    700 19px "DM Mono",
+    monospace;
+}
+.history-empty {
+  margin: 48px 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.keyboard-hint {
+  margin: 0 auto;
+  padding: 0 18px 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-family: "DM Mono", monospace;
+}
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding-top: 24px;
+  }
+  .history-panel {
+    min-height: auto;
+  }
+  .history-empty {
+    margin: 28px 8px;
+  }
+}
+@media (max-width: 390px) {
+  .app-shell {
+    width: min(100% - 20px, 960px);
+  }
+  .calculator {
+    padding: 17px;
+  }
+  .keypad {
+    gap: 8px;
+  }
+  .key {
+    min-height: 56px;
+  }
+  .display {
+    min-height: 136px;
+    margin-top: 20px;
+  }
+}
